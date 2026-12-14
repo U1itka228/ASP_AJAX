@@ -1,0 +1,95 @@
+@page "/EditResume/{id:int}"
+@model EditResumeModel
+@{ ViewData["Title"] = "Редактировать резюме"; }
+
+<div class="form-container">
+    <a class="resume-back-link" asp-page="/Resume" asp-route-id="@Model.ResumeId">← Назад к резюме</a>
+    <h1>Редактирование резюме</h1>
+    <p class="description">Обновите данные и сохраните изменения.</p>
+    <form method="post" asp-route-id="@Model.ResumeId">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <h2 class="section-title">Личные данные</h2>
+        <div class="field-grid">
+            <div class="form-group">
+                <label asp-for="Input.Name">Имя и фамилия</label>
+                <input asp-for="Input.Name" type="text" placeholder="Иван Иванов" required>
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Phone">Телефон</label>
+                <input asp-for="Input.Phone" type="tel" placeholder="+7 900 000-00-00" required>
+                <span asp-validation-for="Input.Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Email">Email</label>
+                <input asp-for="Input.Email" type="email" placeholder="mail@example.com" required>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.BirthDate">Дата рождения</label>
+                <input asp-for="Input.BirthDate" type="date" placeholder="" required>
+                <span asp-validation-for="Input.BirthDate" class="text-danger"></span>
+            </div>
+        </div>
+        <h2 class="section-title">Образование и карьера</h2>
+        <div class="field-grid">
+            <div class="form-group">
+                <label asp-for="Input.Speciality">Специальность</label>
+                <select asp-for="Input.Speciality" required>
+                    <option value="">Выберите вариант</option>
+                    <option value="Программирование">Программирование</option>
+                    <option value="Дизайн">Дизайн</option>
+                    <option value="Маркетинг">Маркетинг</option>
+                </select>
+                <span asp-validation-for="Input.Speciality" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Course">Курс</label>
+                <select asp-for="Input.Course" required>
+                    <option value="">Выберите вариант</option>
+                    <option value="1 курс">1 курс</option>
+                    <option value="2 курс">2 курс</option>
+                    <option value="3 курс">3 курс</option>
+                    <option value="4 курс">4 курс</option>
+                </select>
+                <span asp-validation-for="Input.Course" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.DesiredPosition">Желаемая должность</label>
+                <input asp-for="Input.DesiredPosition" type="text" placeholder="Например, Junior C# разработчик" >
+                <span asp-validation-for="Input.DesiredPosition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.City">Город</label>
+                <input asp-for="Input.City" type="text" placeholder="Например, Москва" >
+                <span asp-validation-for="Input.City" class="text-danger"></span>
+            </div>
+            <div class="form-group full-field">
+                <label asp-for="Input.EmploymentType">Формат работы</label>
+                <select asp-for="Input.EmploymentType">
+                    <option value="">Не указано</option>
+                    @foreach (var option in aspnetWebApp.Models.ResumeInput.EmploymentTypes)
+                    {
+                        <option value="@option">@option</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.EmploymentType" class="text-danger"></span>
+            </div>
+        </div>
+        <h2 class="section-title">Навыки и опыт</h2>
+        <div class="form-group">
+            <label asp-for="Input.Experience">Опыт и проекты</label>
+            <textarea asp-for="Input.Experience" rows="5" maxlength="1000" placeholder="Расскажите о проектах, практике и достижениях"></textarea>
+            <span asp-validation-for="Input.Experience" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="TechnologiesText">Технологии через запятую</label>
+            <input asp-for="TechnologiesText" placeholder="HTML/CSS, C#, SQL">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="form-button">Сохранить изменения</button>
+            <a class="clear-button" asp-page="/Resume" asp-route-id="@Model.ResumeId">Отмена</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

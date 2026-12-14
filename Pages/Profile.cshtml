@@ -1,0 +1,93 @@
+@page
+@model aspnetWebApp.Pages.ProfileModel
+
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+
+
+<section class="profile-container">
+    <h1>Мой профиль</h1>
+    <p>Информация о вашем аккаунте</p>
+    <div class="profile-card">
+        <div class="profile-avatar">
+            @(string.IsNullOrEmpty(Model.Account.DisplayName)
+            ? "?" : Model.Account.DisplayName.Substring(0, 1).ToUpper())
+        </div>
+        <h2>@(string.IsNullOrEmpty(Model.Account.DisplayName)
+            ? Model.Account.UserName : Model.Account.DisplayName)
+        </h2>
+
+        <div class="profile-info">
+            <div class="profile-info-item">
+                <span>Email</span>
+                <strong>@Model.Account.Email</strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Телефон</span>
+                <strong>
+                    @(string.IsNullOrEmpty(Model.Account.PhoneNumber)
+                    ? "Не указан" : Model.Account.PhoneNumber)
+                </strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Количество резюме</span>
+                <strong>@Model.ResumeCount</strong>
+            </div>
+        </div>
+
+        <div class="profile-info extra-profile-info">
+            <div class="profile-info-item"><span>Город</span><strong>@(string.IsNullOrWhiteSpace(Model.Account.City) ? "Не указан" : Model.Account.City)</strong></div>
+            <div class="profile-info-item"><span>Учебное заведение</span><strong>@(string.IsNullOrWhiteSpace(Model.Account.Education) ? "Не указано" : Model.Account.Education)</strong></div>
+            <div class="profile-info-item"><span>О себе</span><strong class="preserve-lines">@(string.IsNullOrWhiteSpace(Model.Account.AboutMe) ? "Не заполнено" : Model.Account.AboutMe)</strong></div>
+        </div>
+        <h2 class="section-title">Редактировать профиль</h2>
+        @if (TempData["ProfileSuccess"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["ProfileSuccess"]
+            </div>
+        }
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb3"></div>
+            <div class="mb-3">
+                <label asp-for="Input.DisplayName" class="form-label">Имя</label>
+                <input asp-for="Input.DisplayName" class="form-control" 
+                    placeholder="Введите ваше имя">
+                <span asp-validation-for="Input.DisplayName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.PhoneNumber" class="form-label">Телефон</label>
+                <input asp-for="Input.PhoneNumber" class="form-control" 
+                    placeholder="+7...">
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.City" class="form-label">Город</label>
+                <input asp-for="Input.City" class="form-control" placeholder="Ваш город">
+                <span asp-validation-for="Input.City" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Education" class="form-label">Учебное заведение</label>
+                <input asp-for="Input.Education" class="form-control" placeholder="Название колледжа или вуза">
+                <span asp-validation-for="Input.Education" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.AboutMe" class="form-label">О себе</label>
+                <textarea asp-for="Input.AboutMe" class="form-control" rows="4" maxlength="500" placeholder="Интересы и цели"></textarea>
+                <span asp-validation-for="Input.AboutMe" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-dark">Сохранить изменения</button>
+        </form>
+
+        <div class="profile-actions">
+            <a asp-page="/MyResumes">Мои резюме</a>
+            <a asp-page="/CreateResume">Создать резюме</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

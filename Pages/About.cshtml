@@ -1,0 +1,15 @@
+@page
+@model AboutModel
+@{ ViewData["Title"] = "О проекте"; }
+<div class="home-page">
+    <section class="home-hero">
+        <h1>От учёбы к карьере</h1>
+        <p>CollegeJob — учебная платформа для публикации студенческих резюме, знакомства с навыками кандидатов и поиска возможностей для профессионального роста.</p>
+        <div class="home-actions"><a class="home-button" asp-page="/CreateResume">Создать резюме</a></div>
+    </section>
+    <section class="home-features">
+        <article class="home-feature"><h2>Личный профиль</h2><p>Храните свои контакты, сведения об образовании и информацию о себе.</p></article>
+        <article class="home-feature"><h2>Каталог</h2><p>Ищите анкеты по имени и специальности.</p></article>
+        <article class="home-feature"><h2>Ваши данные</h2><p>Управляйте своими резюме: создавайте, редактируйте и удаляйте их.</p></article>
+    </section>
+</div>

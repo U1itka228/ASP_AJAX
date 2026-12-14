@@ -1,0 +1,213 @@
+/* CollegeJob — спокойная графитовая тема с терракотовым акцентом. */
+:root {
+    color-scheme: dark;
+    --bg: #20201f;
+    --surface: #292826;
+    --header: #191918;
+    --text: #e6e2dd;
+    --muted: #b7afa6;
+    --line: #45413d;
+    --accent: #c18a61;
+    --accent-hover: #d0a07c;
+    --accent-text: #211b17;
+    --soft: #39302a;
+    --danger: #e3a09a;
+    --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+[hidden] { display: none !important; }
+a { color: var(--accent-hover); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0 0 12px; }
+h1 { font-size: clamp(1.7rem, 3.5vw, 2rem); line-height: 1.25; font-weight: 650; }
+h2 { font-size: 1.2rem; line-height: 1.4; font-weight: 650; }
+h3 { font-size: 1rem; }
+p { overflow-wrap: anywhere; }
+
+/* Общая структура */
+.site-header, .site-footer { background: var(--header); }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); }
+.header-container, .footer-container {
+    max-width: 1140px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.site-logo, .footer-logo { font-size: 1.25rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+.site-logo span, .footer-logo span { color: var(--accent); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.site-nav a { font-size: .88rem; color: var(--muted); padding: 5px 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent-hover); }
+.site-main { width: min(1140px, 100%); margin: 0 auto; padding: 36px 24px 48px; flex: 1; }
+.footer-container { font-size: .85rem; }
+.footer-container p { margin: 0; }
+.footer-copy { white-space: nowrap; }
+
+/* Главная страница */
+.home-hero { padding: 28px; border-left: 3px solid var(--accent); background: var(--surface); }
+.home-hero h1 { max-width: 720px; }
+.home-hero p { max-width: 650px; color: var(--muted); }
+.home-description, .description, .home-feature p, .resumes-heading p,
+.my-resumes-header p, .profile-container > p { color: var(--muted); }
+.home-features, .resumes-grid, .my-resumes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.home-feature, .resume-card, .my-resume-card, .resume-empty, .my-resumes-empty,
+.resume-search-form, .resume-detail-card, .form-container, .profile-card, .auth-container {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+.home-feature p:last-child { margin-bottom: 0; }
+
+/* Кнопки */
+.home-actions, .form-actions, .resume-detail-actions, .profile-actions,
+.my-resume-actions, .search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.home-button, .form-button, .my-resumes-create, .resume-details-button,
+.auth-form button, .profile-card .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: .92rem;
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.home-button:hover, .form-button:hover, .my-resumes-create:hover,
+.resume-details-button:hover, .auth-form button:hover, .profile-card .btn:hover {
+    background: var(--accent-hover);
+    color: var(--accent-text);
+    text-decoration: none;
+}
+.home-button-secondary, .clear-button, .my-resume-actions a, .profile-actions a,
+.my-resume-delete, .delete-button, .search-reset {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #62574f;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 550;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.home-button-secondary:hover, .clear-button:hover, .my-resume-actions a:hover,
+.profile-actions a:hover, .search-reset:hover { background: var(--soft); color: var(--text); text-decoration: none; }
+.my-resume-delete, .delete-button { color: var(--danger); }
+.my-resume-delete:hover, .delete-button:hover { background: #422e2b; }
+
+/* Каталог и карточки резюме */
+.resumes-heading, .my-resumes-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+.resume-search-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; padding: 18px; }
+.search-field { flex: 1 1 200px; min-width: 0; }
+.search-actions { margin-top: 0; }
+.resumes-count { margin-top: 18px; color: var(--muted); }
+.resume-card, .my-resume-card { display: flex; flex-direction: column; align-items: start; min-width: 0; overflow-wrap: anywhere; }
+.resume-card .resume-details-button, .my-resume-card .my-resume-actions { margin-top: auto; }
+.resume-speciality { color: var(--accent-hover); font-size: .85rem; font-weight: 600; }
+.position-title { font-weight: 600; }
+.resume-details, .my-resume-info { font-size: .9rem; color: var(--muted); margin: 12px 0; width: 100%; }
+.resume-details p, .my-resume-info p { margin-bottom: 6px; }
+.resume-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.resume-skills:empty { display: none; }
+.resume-skill { display: inline-block; background: var(--soft); color: #dec2ab; padding: 3px 8px; border-radius: 4px; font-size: .83rem; max-width: 100%; overflow-wrap: anywhere; }
+.resume-detail-page, .form-container, .profile-container { max-width: 780px; margin: 0 auto; }
+.resume-back-link { display: inline-block; margin-bottom: 12px; }
+.resume-course { color: var(--muted); }
+.resume-detail-section, .students-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+.detail-grid, .profile-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin-bottom: 16px; }
+.detail-grid > div, .profile-info-item { padding: 10px 0; min-width: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.detail-grid span, .profile-info-item span { display: block; font-size: .82rem; color: var(--muted); }
+.detail-grid strong, .profile-info-item strong { display: block; font-weight: 550; }
+
+/* Формы */
+.form-container { padding: clamp(18px, 4vw, 30px); }
+.section-title { margin: 22px 0 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.full-field { grid-column: 1 / -1; }
+.form-group, .mb-3, .auth-form > div { margin-bottom: 14px; min-width: 0; }
+.form-group > label, .form-label, .auth-form label, .search-field label, .form-group legend {
+    display: block;
+    font-size: .9rem;
+    font-weight: 550;
+    margin-bottom: 6px;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea {
+    width: 100%; min-width: 0; min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #5b554f;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+}
+input::placeholder, textarea::placeholder { color: #a49b92; opacity: 1; }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+textarea { resize: vertical; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+fieldset { padding: 0; border: 0; margin: 0; }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+.choice { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; font-size: .92rem; }
+.status:not(:empty), .alert, .student-card { margin: 16px 0; padding: 12px 14px; background: var(--soft); border: 1px solid #695345; border-radius: var(--radius); color: var(--text); overflow-wrap: anywhere; }
+.status.is-error { background: #422e2b; border-color: #82544e; }
+.status.is-error, .text-danger, .field-validation-error, .validation-summary-errors { color: var(--danger); }
+.field-validation-error { display: block; font-size: .85rem; }
+.mini-list { display: grid; gap: 10px; }
+.mini-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; overflow-wrap: anywhere; }
+.mini-card p { color: var(--muted); }
+.mini-card .form-actions { margin-top: 6px; }
+.mini-card .resume-back-link { margin: 0; }
+
+/* Профиль и авторизация */
+.profile-card { margin-top: 18px; padding: clamp(18px, 4vw, 28px); }
+.profile-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--radius); background: var(--soft); color: var(--accent-hover); font-size: 1.4rem; font-weight: 650; margin-bottom: 10px; }
+.extra-profile-info .profile-info-item:last-child { grid-column: 1 / -1; }
+.preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+.auth-container { max-width: 440px; margin: 12px auto; padding: 24px; }
+.auth-form button { width: 100%; margin-top: 6px; }
+
+@media (max-width: 760px) {
+    .header-container, .footer-container { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 16px; }
+    .site-nav { gap: 4px 12px; }
+    .site-main { padding: 24px 16px 36px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .home-hero { padding: 20px; }
+    .resume-search-form { align-items: stretch; }
+    .search-actions { flex-basis: 100%; }
+}
